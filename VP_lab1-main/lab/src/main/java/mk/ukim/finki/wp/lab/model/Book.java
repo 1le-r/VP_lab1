@@ -1,0 +1,37 @@
+package mk.ukim.finki.wp.lab.model;
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+
+public class Book {
+
+    @Id
+    @GeneratedValue
+
+    String title;
+    String genre;
+    double averageRating;
+
+
+    public Book(String title, String genre, double averageRating){
+        this.title = title;
+        this.genre = genre;
+        this.averageRating = averageRating;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public double getAverageRating() {
+        return averageRating;
+    }
+
+    @ManyToOne
+    private Author author;
+}
